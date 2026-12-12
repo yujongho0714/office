@@ -29,6 +29,21 @@ mark{background:var(--y);color:var(--k);padding:0 1px}
 .view{display:none}.view.on{display:block}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--k);color:#fff;border:2px solid var(--y);padding:10px 16px;font-size:15px;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}.toast.on{opacity:1}.toast button{pointer-events:auto;margin-inline-start:10px;background:none;border:0;color:var(--y);font-weight:800;text-decoration:underline;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.ck{list-style:none;margin:0;padding:0;border:2px solid var(--k)}
+.ck li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);align-items:start;cursor:pointer}
+.ck li:last-child{border-bottom:0}
+.ck li .n{width:30px;height:30px;display:grid;place-items:center;border:2px solid var(--k);font-weight:800;font-size:14px;background:#fff;color:var(--k)}
+.ck li.done .n{background:var(--k);color:var(--y)}
+.ck li.done .t b{text-decoration:line-through;text-decoration-thickness:2px;color:var(--mut)}
+.ck li .t b{display:block;font-size:16px}.ck li .t small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.ck li.warn .n{border-color:var(--ng);color:var(--ng)}
+.ck li:active{background:var(--card)}
+.mt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.mt th,.mt td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:start;font-size:14px}
+.mt th{font-size:13px;color:var(--mut);font-weight:700}
+.mt input{width:100%;height:40px;border:1.5px solid var(--k);padding:0 6px;font-size:15px;background:#fff;color:#101418;border-radius:0}
+.mt .use{font-weight:800}.mt .bad{color:var(--ng);font-weight:800}
 </style>
 </head>
 <body>
@@ -36,7 +51,7 @@ mark{background:var(--y);color:var(--k);padding:0 1px}
 .top{position:sticky;top:0;z-index:10;background:var(--k);color:#fff}
 .brand{display:flex;align-items:baseline;gap:10px;padding:10px 0 4px}
 .brand b{font-size:15px;color:var(--y)}.brand span{font-size:13px;color:#aab3bb}
-.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
 .tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 9px;border:0;background:none;color:#aab3bb;font-size:13px;font-weight:700;cursor:pointer;border-bottom:3px solid transparent;-webkit-tap-highlight-color:transparent}
 .tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
 .tab[aria-selected=true]{color:var(--y);border-bottom-color:var(--y)}
@@ -57,6 +72,7 @@ mark{background:var(--y);color:var(--k);padding:0 1px}
 <button class="tab" data-c="doc" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg>문서</button>
 <button class="tab" data-c="cal" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>일정</button>
 <button class="tab" data-c="fee" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>관리비</button>
+<button class="tab" data-c="hr" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 11h5M18.5 8.5v5"/></svg>인건비</button>
 <button class="tab" data-c="photo" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>사진</button>
 </nav>
 <div class="sub" id="sub"></div></div></div>
@@ -400,6 +416,87 @@ details{margin-top:20px;border-top:1px solid var(--line);padding-top:10px}summar
 </div>
 </section>
 
+<!-- 급여·4대보험 -->
+<section class="view" id="v-pay">
+<div class="hd"><div class="w"><h1>급여 공제 확인</h1><p>2027년 요율로 직원 한 명의 4대보험 본인·회사 부담과 최저임금 미달 여부를 맞춰 봅니다.</p></div></div>
+<div class="w pane"><div class="two">
+<div>
+<div class="fg">
+<div class="full"><label class="l" for="py_who">직원 (메모용)</label><input class="f" id="py_who" placeholder="예: 경리 / 기전 주임"></div>
+<div><label class="l" for="py_pay">월 지급 총액</label><input class="f" id="py_pay" inputmode="numeric" placeholder="0"></div>
+<div><label class="l" for="py_nt">비과세 (식대 등)</label><input class="f" id="py_nt" inputmode="numeric" placeholder="0"></div>
+<div><label class="l" for="py_base">보수월액 (공단 신고액, 비우면 자동)</label><input class="f" id="py_base" inputmode="numeric" placeholder="자동"></div>
+<div><label class="l" for="py_hr">월 소정근로시간</label><input class="f" id="py_hr" inputmode="numeric" placeholder="209"></div>
+<div class="full"><label class="l" for="py_min">최저임금 판단에 넣을 월 임금 (기본급+고정수당+식대 등 매월 정기 지급분)</label><input class="f" id="py_min" inputmode="numeric" placeholder="비우면 월 지급 총액"></div>
+<div class="full"><label class="l">고용보험 실업급여 본인 요율</label><div class="seg" id="py_ei"><button data-r="0.009" aria-pressed="true">0.9% (현행 시행령)</button><button data-r="0.010" aria-pressed="false">1.0% (2027 개정안)</button></div></div>
+</div>
+<div id="py_alert"></div>
+</div>
+<div>
+<label class="l">공제와 회사 부담</label>
+<div class="box" id="py_sum"></div>
+<div class="acts"><button class="btn p" id="py_copy">결과 복사</button><button class="btn" id="py_reset">지우기</button></div>
+<p class="muted">근거: 국민연금 10%(각 5%), 기준소득월액 하한 41만·상한 659만원(2026.7~2027.6, 보건복지부고시 제2026-31호), 건강보험 7.19%(각 3.595%), 장기요양 소득 대비 0.9994%, 고용보험 실업급여 1.8%(개정안 2.0%) + 회사 고용안정·직업능력개발 0.25%(150인 미만), 2027 최저임금 시간급 10,700원. 고용보험 2.0%는 시행령 공포 전 정부안이라 공포를 확인한 뒤 1.0%로 바꾸세요. 실제 금액은 공단 고지액이 기준이며 끝수 처리로 몇 원 차이 날 수 있습니다. 소득세는 국세청 간이세액표(경리 프로그램)로 계산하세요.</p>
+</div>
+</div></div>
+</section>
+<!-- 퇴직금 -->
+<section class="view" id="v-sev">
+<div class="hd"><div class="w"><h1>퇴직금 확인</h1><p>평균임금으로 법정 퇴직금을 계산하고, 지급 기한을 알려 줍니다.</p></div></div>
+<div class="w pane"><div class="two">
+<div>
+<div class="fg">
+<div class="full"><label class="l" for="sv_who">직원 (메모용)</label><input class="f" id="sv_who"></div>
+<div><label class="l" for="sv_in">입사일</label><input class="f" id="sv_in" type="date"></div>
+<div><label class="l" for="sv_last">마지막 근무일</label><input class="f" id="sv_last" type="date"></div>
+<div class="full"><label class="l">퇴직 전 3개월 임금 (세전, 달마다)</label><p class="muted" style="margin:0" id="sv_span"></p></div>
+<div><label class="l" for="sv_w1">첫째 달</label><input class="f" id="sv_w1" inputmode="numeric" placeholder="0"></div>
+<div><label class="l" for="sv_w2">둘째 달</label><input class="f" id="sv_w2" inputmode="numeric" placeholder="0"></div>
+<div><label class="l" for="sv_w3">셋째 달 (일할분 포함)</label><input class="f" id="sv_w3" inputmode="numeric" placeholder="0"></div>
+<div><label class="l" for="sv_bo">퇴직 전 1년 상여금 합계</label><input class="f" id="sv_bo" inputmode="numeric" placeholder="0"></div>
+<div><label class="l" for="sv_lv">퇴직 전 1년 받은 연차수당</label><input class="f" id="sv_lv" inputmode="numeric" placeholder="0"></div>
+<div><label class="l" for="sv_ord">1일 통상임금 (있으면)</label><input class="f" id="sv_ord" inputmode="numeric" placeholder="0"></div>
+</div>
+<div id="sv_alert"></div>
+</div>
+<div>
+<label class="l">계산 결과</label>
+<div class="box" id="sv_sum"></div>
+<div class="acts"><button class="btn p" id="sv_copy">결과 복사</button><button class="btn" id="sv_reset">지우기</button></div>
+<p class="muted">근거: 근로자퇴직급여 보장법 제8조·제9조, 근로기준법 제2조(평균임금은 산정사유 발생일 이전 3개월 임금 총액 ÷ 그 기간 총일수, 통상임금보다 적으면 통상임금). 정기 상여금과 연차수당은 1년 받은 금액의 3/12을 더합니다. 지급은 퇴직일부터 14일 이내이며, 당사자 합의가 있으면 늦출 수 있습니다. 퇴직소득세는 경리 프로그램 또는 홈택스 계산기로 확인하세요. 퇴직연금(DC·DB)에 가입된 직원은 가입 금융기관의 지급 절차를 따릅니다.</p>
+</div>
+</div></div>
+</section>
+<!-- 관리위원 수당 -->
+<section class="view" id="v-mfee">
+<div class="hd"><div class="w"><h1>회의 수당 원천징수</h1><p>관리위원회 위원·감사에게 출석수당·직책수당을 기타소득으로 줄 때 뗄 세금을 계산합니다.</p></div></div>
+<div class="w pane">
+<div class="fg" style="max-width:640px">
+<div><label class="l" for="fe_m">지급 월</label><input class="f" id="fe_m" type="month"></div>
+<div><label class="l" for="fe_def">출석수당 기본 금액</label><input class="f" id="fe_def" inputmode="numeric" placeholder="0"></div>
+</div>
+<table class="mt" id="fe_t" style="margin-top:12px"><thead><tr><th>이름·직책</th><th>구분</th><th>지급액</th><th>소득세</th><th>지방세</th><th>실지급</th><th></th></tr></thead><tbody></tbody></table>
+<div class="acts"><button class="btn" id="fe_add">+ 사람 추가</button><button class="btn p" id="fe_copy">지급 명세 복사</button><button class="btn" id="fe_reset">비우기</button></div>
+<div class="box" id="fe_sum" style="max-width:640px"></div>
+<p class="muted">근거: 소득세법 제21조·제37조(기타소득 필요경비 60%), 제129조(기타소득 원천징수 20%), 제84조(기타소득금액 건별 5만원 이하 과세최저한), 지방소득세는 소득세의 10%. 지급액 125,000원 이하면 뗄 세금이 없습니다. 출석수당과 직책수당은 합치지 않고 수당별로 따로 판단합니다(국세청 해석). 고용관계가 있어 정기적으로 받는 보수라면 기타소득이 아니라 근로소득입니다. 원천세는 지급한 달의 다음 달 10일까지 신고·납부합니다.</p>
+</div>
+</section>
+<!-- 연체료 -->
+<section class="view" id="v-late">
+<div class="hd"><div class="w"><h1>관리비 연체료</h1><p>미납 월별로 연체일수만큼 일할 계산합니다. 집합건물 관리규약 기준입니다.</p></div></div>
+<div class="w pane">
+<div class="fg" style="max-width:640px">
+<div><label class="l" for="lt_to">계산 기준일 (납부일)</label><input class="f" id="lt_to" type="date"></div>
+<div><label class="l" for="lt_unit">호실</label><input class="f" id="lt_unit" placeholder="예: 503호"></div>
+<div><label class="l" for="lt_r1">연체 요율 (연 %)</label><input class="f" id="lt_r1" inputmode="decimal" placeholder="12"></div>
+<div><label class="l" for="lt_r2">1년 넘은 기간 요율 (연 %)</label><input class="f" id="lt_r2" inputmode="decimal" placeholder="15"></div>
+</div>
+<table class="mt" id="lt_t" style="margin-top:12px"><thead><tr><th>부과월</th><th>납기일</th><th>미납액</th><th>연체일수</th><th>연체료</th><th></th></tr></thead><tbody></tbody></table>
+<div class="acts"><button class="btn" id="lt_add">+ 미납 월 추가</button><button class="btn p" id="lt_copy">내역 복사</button><button class="btn" id="lt_reset">비우기</button></div>
+<div class="box" id="lt_sum" style="max-width:640px"></div>
+<p class="muted">계산식: 미납액 × 연체요율 × 연체일수 ÷ 365 (원 미만 버림). 연체일수는 납기일 다음 날부터 계산 기준일까지입니다. 법무부 집합건물 표준관리규약 별표 11은 1년까지 연 12%, 1년 넘는 기간 연 15%를 일할 계산하도록 정하고 있습니다(예: 30만원 160일 연체 시 15,780원). 실제 요율은 센트럴타워 관리규약을 따르세요. 관리비 프로그램이 계산한 연체료와 다르면 규약 요율부터 맞춰 보세요.</p>
+</div>
+</section>
 <!-- 사진 읽기 -->
 <style>
 .ph-drop{display:block;border:2px dashed var(--k);padding:18px;text-align:center;background:var(--card);cursor:pointer}
@@ -544,7 +641,7 @@ function copy(t,m){const done=()=>say(m||'복사했습니다');if(legacyCopy(t))
 function segSet(el,btn){el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn))}
 
 /* 탭 전환 */
-const CAT={biz:[['search','업종 검색'],['consult','입주 상담']],ten:[['tenants','입주사 명부']],doc:[['notice','공지문'],['dun','미납 독촉'],['moveout','퇴거 정산']],cal:[['tax','세무 일정'],['checks','점검·계약']],fee:[['fee','예상 관리비']],photo:[['photo','사진으로 만들기']]};
+const CAT={biz:[['search','업종 검색'],['consult','입주 상담']],ten:[['tenants','입주사 명부']],doc:[['notice','공지문'],['dun','미납 독촉'],['moveout','퇴거 정산']],cal:[['tax','세무 일정'],['checks','점검·계약']],fee:[['fee','예상 관리비'],['late','연체료']],hr:[['pay','급여·4대보험'],['sev','퇴직금'],['mfee','위원 수당 세금']],photo:[['photo','사진으로 만들기']]};
 const V2C={};for(const c in CAT)CAT[c].forEach(([v])=>V2C[v]=c);
 const lastSub=ld('kic-sub',{});
 function show(v){
@@ -908,6 +1005,127 @@ drawK();
 
 const PHCFG={unit:'호실',who:'입주사',org:()=>($('cc').value.trim()||'평택지제 센트럴타워'),tel:()=>$('np').value.trim(),acc:()=>$('na').value.trim(),fundLong:'장기수선충당금',
  fillMid:d=>{$('mr').value=d.unit||'';$('mc').value=d.name||'';const dt=d.move_date||d.period_end||'';if(/^\d{4}-\d{2}-\d{2}$/.test(dt))$('md').value=dt;$('m1').value=num(d.mid_fee)||'';$('m2').value=num(d.unpaid)||'';$('m4').value=num(d.deposit)||'';mo();go('moveout')},fillClose:null};
+{
+const pd=s=>{if(!s)return null;const [y,m,d]=s.split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const ym=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+const t0=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const addMon=(s,n)=>{const [y,m]=s.split('-').map(Number);return ym(new Date(y,m-1+n,1))};
+const kym=s=>{const [y,m]=s.split('-').map(Number);return `${y}년 ${m}월`};
+const num=s=>parseFloat(String(s??'').replace(/,/g,''))||0;
+/* 공통: 입력 저장, 버튼 토글 */
+const segVal=id=>{const b=document.querySelector('#'+id+' button[aria-pressed=true]');return b?b.dataset[Object.keys(b.dataset)[0]]:''};
+function segOn(id,fn){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn&&fn()})}
+function keep(key,ids,segs,fn){
+  const s=ld(key,{});ids.forEach(i=>{if(s[i]!=null)$(i).value=s[i]});
+  (segs||[]).forEach(g=>{if(s[g]!=null)$(g).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[Object.keys(b.dataset)[0]]===s[g]))});
+  const save=()=>{const o={};ids.forEach(i=>o[i]=$(i).value);(segs||[]).forEach(g=>o[g]=segVal(g));sv(key,o);fn()};
+  ids.forEach(i=>$(i).addEventListener('input',save));(segs||[]).forEach(g=>segOn(g,save));
+  return ()=>{ids.forEach(i=>$(i).value='');save()};
+}
+const row=(a,b,cls)=>`<div${cls?` class="${cls}"`:''}><span>${a}</span><span>${b}</span></div>`;
+const f10=n=>Math.floor(n/10+1e-9)*10;
+const fl=n=>Math.floor(n+1e-6);
+const boxText=id=>[...$(id).children].map(d=>[...d.children].map(x=>x.textContent).join(': ')).join('\n');
+
+/* 급여·4대보험 (2027) */
+const R27={np:0.05,npMin:410000,npMax:6590000,hi:0.0719,ltc:0.9994/7.19,emp2:0.0025,minw:10700};
+function payCalc(){
+  const pay=num($('py_pay').value),nt=num($('py_nt').value),hr=num($('py_hr').value)||209;
+  const base=num($('py_base').value)||Math.max(0,pay-nt),ei=parseFloat(segVal('py_ei'))||0.009;
+  const al=[];
+  if(!pay&&!base){$('py_sum').innerHTML=row('월 지급 총액을 넣으세요','');$('py_alert').innerHTML='';return}
+  const npB=Math.min(R27.npMax,Math.max(R27.npMin,Math.floor(base/1000)*1000));
+  const np=fl(npB*R27.np);
+  const hiT=f10(base*R27.hi),hiE=f10(hiT/2),hiC=hiT-hiE;
+  const ltT=f10(hiT*R27.ltc),ltE=f10(ltT/2),ltC=ltT-ltE;
+  const eiE=fl(base*ei),eiC=fl(base*ei)+fl(base*R27.emp2);
+  const ded=np+hiE+ltE+eiE,com=np+hiC+ltC+eiC;
+  $('py_sum').innerHTML=row('보수월액',won(base))+row('국민연금 (기준소득월액 '+won(npB)+')',won(np))+row('건강보험',won(hiE))+row('장기요양보험',won(ltE))+row('고용보험 ('+(ei*100).toFixed(1)+'%)',won(eiE))
+    +row('본인 공제 합계',won(ded),'tot')+row('회사 부담 (연금·건강·요양·고용, 산재 제외)',won(com))+row('공제 후 (소득세 빼기 전)',won(pay-ded));
+  const minPay=num($('py_min').value)||pay,need=Math.round(R27.minw*hr);
+  if(minPay&&minPay<need)al.push(`<div class="alert">최저임금 미달 가능: 월 ${hr}시간이면 ${won(need)} 이상이어야 합니다 (시간당 ${won(Math.floor(minPay/hr))}). 2027년 1월 1일 근무분부터 적용됩니다.</div>`);
+  else if(minPay)al.push(`<div class="okm">최저임금 이상입니다. 시간당 ${won(Math.floor(minPay/hr))} (기준 10,700원).</div>`);
+  if(base>R27.npMax)al.push('<div class="okm">국민연금은 상한 659만원까지만 부과됩니다.</div>');
+  if(nt>200000)al.push('<div class="alert">식대 비과세 한도는 월 20만원입니다. 초과분은 과세 보수에 넣어야 합니다.</div>');
+  $('py_alert').innerHTML=al.join('');
+}
+const payReset=keep('kic-pay',['py_who','py_pay','py_nt','py_base','py_hr','py_min'],['py_ei'],payCalc);
+$('py_copy').onclick=()=>copy(`[급여 공제 확인] ${$('py_who').value||''}\n`+boxText('py_sum'),'복사했습니다');
+$('py_reset').onclick=()=>{payReset();say('지웠습니다')};
+payCalc();
+
+/* 퇴직금 */
+function sevCalc(){
+  const a=pd($('sv_in').value),l=pd($('sv_last').value),al=[];
+  if(!a||!l){$('sv_sum').innerHTML=row('입사일과 마지막 근무일을 넣으세요','');$('sv_span').textContent='';$('sv_alert').innerHTML='';return}
+  const out=new Date(l.getFullYear(),l.getMonth(),l.getDate()+1);
+  const dim=(y,m)=>new Date(y,m+1,0).getDate();
+  const sy=out.getMonth()-3<0?out.getFullYear()-1:out.getFullYear(),sm=(out.getMonth()+9)%12;
+  const st=new Date(sy,sm,Math.min(out.getDate(),dim(sy,sm)));
+  const days=Math.round((out-st)/864e5),work=Math.round((out-a)/864e5);
+  $('sv_span').textContent=`산정 기간: ${kd(ymd(st))} ~ ${kd(ymd(l))} (${days}일)`;
+  const w=num($('sv_w1').value)+num($('sv_w2').value)+num($('sv_w3').value);
+  const add=num($('sv_bo').value)*3/12+num($('sv_lv').value)*3/12;
+  const avg=days?(w+add)/days:0,ord=num($('sv_ord').value),use=Math.max(avg,ord);
+  const pay=fl(use*30*work/365);
+  const due=new Date(out.getFullYear(),out.getMonth(),out.getDate()+14);
+  if(work<365)al.push('<div class="alert">계속근로기간이 1년 미만이라 법정 퇴직금 대상이 아닙니다 (4주 평균 주 15시간 미만 근로자도 제외).</div>');
+  if(ord&&ord>avg)al.push('<div class="okm">평균임금이 통상임금보다 적어 통상임금으로 계산했습니다.</div>');
+  if(!w)al.push('<div class="alert">퇴직 전 3개월 임금을 넣으세요.</div>');
+  $('sv_sum').innerHTML=row('퇴직일 (마지막 근무 다음 날)',kd(ymd(out)))+row('재직일수',work.toLocaleString('ko-KR')+'일')+row('3개월 임금 총액',won(w))+row('상여·연차수당 가산 (3/12)',won(add))
+    +row('1일 평균임금',won(Math.floor(avg)))+(ord?row('1일 통상임금',won(ord)):'')+row('퇴직금 (세전)',work<365?'대상 아님':won(pay),'tot')+row('지급 기한 (14일 이내)',kd(ymd(due)));
+  $('sv_alert').innerHTML=al.join('');
+}
+const sevReset=keep('kic-sev',['sv_who','sv_in','sv_last','sv_w1','sv_w2','sv_w3','sv_bo','sv_lv','sv_ord'],[],sevCalc);
+$('sv_copy').onclick=()=>copy(`[퇴직금 확인] ${$('sv_who').value||''}\n${$('sv_span').textContent}\n`+boxText('sv_sum'),'복사했습니다');
+$('sv_reset').onclick=()=>{sevReset();say('지웠습니다')};
+sevCalc();
+
+/* 회의 수당 기타소득 */
+let FE=ld('kic-mfee',{m:'',def:'',rows:[]});
+const feTax=a=>{if(a*0.4<=50000)return [0,0];const it=f10(a*0.4*0.2);return [it,f10(it*0.1)]};
+function feDraw(){
+  $('fe_m').value=FE.m||'';$('fe_def').value=FE.def||'';
+  $('fe_t').tBodies[0].innerHTML=FE.rows.map((r,i)=>{const a=num(r.a),[it,lt]=feTax(a);return `<tr data-i="${i}"><td><input data-f="n" value="${esc(r.n)}"></td><td><select data-f="k" style="height:40px;border:1.5px solid var(--k);font-size:14px;background:#fff;color:#101418;border-radius:0"><option${r.k==='출석'?' selected':''}>출석</option><option${r.k==='직책'?' selected':''}>직책</option><option${r.k==='기타'?' selected':''}>기타</option></select></td><td><input data-f="a" inputmode="numeric" value="${esc(r.a)}"></td><td>${it.toLocaleString('ko-KR')}</td><td>${lt.toLocaleString('ko-KR')}</td><td class="use">${(a-it-lt).toLocaleString('ko-KR')}</td><td><button class="btn" data-del style="min-height:36px;padding:0 10px">×</button></td></tr>`}).join('');
+  let A=0,I=0,L=0;FE.rows.forEach(r=>{const a=num(r.a),[it,lt]=feTax(a);A+=a;I+=it;L+=lt});
+  $('fe_sum').innerHTML=row('지급 총액',won(A))+row('소득세',won(I))+row('지방소득세',won(L))+row('실지급 합계',won(A-I-L),'tot')+row('원천세 신고·납부 기한',FE.m?kd(addMon(FE.m,1)+'-10')+' (휴일이면 다음 날)':'지급 월을 넣으세요');
+}
+const feSave=()=>{sv('kic-mfee',FE)};
+$('fe_m').addEventListener('input',()=>{FE.m=$('fe_m').value;feSave();feDraw()});
+$('fe_def').addEventListener('input',()=>{FE.def=$('fe_def').value;feSave()});
+$('fe_add').onclick=()=>{FE.rows.push({n:'',k:'출석',a:FE.def||''});feSave();feDraw()};
+$('fe_t').addEventListener('change',e=>{const tr=e.target.closest('tr');if(!tr)return;const r=FE.rows[+tr.dataset.i],f=e.target.dataset.f;if(f){r[f]=e.target.value;feSave();setTimeout(feDraw)}});
+$('fe_t').addEventListener('click',e=>{if(!e.target.closest('[data-del]'))return;const i=+e.target.closest('tr').dataset.i,old=FE.rows.splice(i,1)[0];feSave();feDraw();say('지웠습니다',()=>{FE.rows.splice(i,0,old);feSave();feDraw()})});
+$('fe_copy').onclick=()=>copy(`[회의 수당 지급 명세] ${FE.m?kym(FE.m):''}\n`+FE.rows.map(r=>{const a=num(r.a),[it,lt]=feTax(a);return `${r.n} (${r.k}) ${won(a)} - 소득세 ${won(it)} - 지방세 ${won(lt)} = ${won(a-it-lt)}`}).join('\n')+'\n'+boxText('fe_sum'),'복사했습니다');
+$('fe_reset').onclick=()=>{const old=FE;FE={m:FE.m,def:FE.def,rows:[]};feSave();feDraw();say('비웠습니다',()=>{FE=old;feSave();feDraw()})};
+feDraw();
+
+/* 연체료 */
+let LT=ld('kic-late',{to:'',unit:'',r1:'',r2:'',rows:[]});
+const ltDays=(due,to)=>{const a=pd(due),b=pd(to);if(!a||!b)return 0;return Math.max(0,Math.round((b-a)/864e5))};
+function ltFee(amt,due,to){
+  const d=ltDays(due,to),r1=(num(LT.r1)||12)/100,r2=(num(LT.r2)||15)/100;
+  const d1=Math.min(d,365),d2=Math.max(0,d-365);
+  return [d,fl(amt*r1*d1/365+amt*r2*d2/365)];
+}
+function ltDraw(){
+  ['to','unit','r1','r2'].forEach(k=>$('lt_'+k).value=LT[k]||'');
+  const to=LT.to||ymd(t0());
+  $('lt_t').tBodies[0].innerHTML=LT.rows.map((r,i)=>{const [d,f]=ltFee(num(r.a),r.due,to);return `<tr data-i="${i}"><td><input data-f="m" type="month" value="${esc(r.m)}"></td><td><input data-f="due" type="date" value="${esc(r.due)}"></td><td><input data-f="a" inputmode="numeric" value="${esc(r.a)}"></td><td>${d}일</td><td class="use">${f.toLocaleString('ko-KR')}</td><td><button class="btn" data-del style="min-height:36px;padding:0 10px">×</button></td></tr>`}).join('');
+  let A=0,F=0;LT.rows.forEach(r=>{const a=num(r.a);A+=a;F+=ltFee(a,r.due,to)[1]});
+  $('lt_sum').innerHTML=row('미납 원금 합계',won(A))+row('연체료 합계 ('+kd(to)+' 기준)',won(F))+row('받을 금액',won(A+F),'tot');
+}
+const ltSave=()=>sv('kic-late',LT);
+['to','unit','r1','r2'].forEach(k=>$('lt_'+k).addEventListener('input',()=>{LT[k]=$('lt_'+k).value;ltSave();ltDraw()}));
+$('lt_add').onclick=()=>{const last=LT.rows[LT.rows.length-1];const m=last&&last.m?addMon(last.m,1):ym(t0());LT.rows.push({m,due:'',a:''});ltSave();ltDraw()};
+$('lt_t').addEventListener('change',e=>{const tr=e.target.closest('tr');if(!tr)return;const f=e.target.dataset.f;if(f){LT.rows[+tr.dataset.i][f]=e.target.value;ltSave();setTimeout(ltDraw)}});
+$('lt_t').addEventListener('click',e=>{if(!e.target.closest('[data-del]'))return;const i=+e.target.closest('tr').dataset.i,old=LT.rows.splice(i,1)[0];ltSave();ltDraw();say('지웠습니다',()=>{LT.rows.splice(i,0,old);ltSave();ltDraw()})});
+$('lt_copy').onclick=()=>{const to=LT.to||ymd(t0());copy(`[관리비 연체료 내역] ${LT.unit||''}\n연체요율 연 ${num(LT.r1)||12}% (1년 초과분 연 ${num(LT.r2)||15}%), 일할 계산\n`+LT.rows.map(r=>{const [d,f]=ltFee(num(r.a),r.due,to);return `${r.m?kym(r.m):''} 미납 ${won(num(r.a))} (납기 ${r.due||'-'}, ${d}일) 연체료 ${won(f)}`}).join('\n')+'\n'+boxText('lt_sum'),'복사했습니다')};
+$('lt_reset').onclick=()=>{const old=LT;LT={...LT,rows:[]};ltSave();ltDraw();say('비웠습니다',()=>{LT=old;ltSave();ltDraw()})};
+ltDraw();
+
+
+}
 /* 사진으로 만들기 */
 let phOk=false,phDiff=new Set();
 function phCmp(a,b,p){
