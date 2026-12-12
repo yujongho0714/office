@@ -44,6 +44,15 @@ mark{background:var(--y);color:var(--k);padding:0 1px}
 .mt th{font-size:13px;color:var(--mut);font-weight:700}
 .mt input{width:100%;height:40px;border:1.5px solid var(--k);padding:0 6px;font-size:15px;background:#fff;color:#101418;border-radius:0}
 .mt .use{font-weight:800}.mt .bad{color:var(--ng);font-weight:800}
+
+#wh_t,#rc_t,#ca_t,#bu_t,#ex_t{min-width:600px}#wh_t td input,#rc_t td input,#ca_t td input,#bu_t td input{min-width:84px}
+#printbox{display:none}
+.pv{font-family:Pretendard,system-ui,sans-serif;color:#000;padding:10mm 8mm}.pv h2{text-align:center;letter-spacing:.5em;font-size:26px;margin:0 0 18px}
+.pvtop{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;font-size:14px;line-height:1.7;margin-bottom:14px}
+.pvs{border-collapse:collapse}.pvs th,.pvs td{border:1px solid #000;width:22mm;text-align:center;font-size:12px;padding:3px}.pvs td{height:18mm}
+.pvt{width:100%;border-collapse:collapse;font-size:14px}.pvt th,.pvt td{border:1px solid #000;padding:9px 10px;text-align:left}.pvt th{background:#eee;width:24mm;white-space:nowrap}
+.pvf{margin-top:18px;font-size:14px}
+@media print{body.printing>*:not(#printbox){display:none!important}body.printing #printbox{display:block!important}@page{size:A4;margin:12mm}}
 </style>
 </head>
 <body>
@@ -51,7 +60,7 @@ mark{background:var(--y);color:var(--k);padding:0 1px}
 .top{position:sticky;top:0;z-index:10;background:var(--k);color:#fff}
 .brand{display:flex;align-items:baseline;gap:10px;padding:10px 0 4px}
 .brand b{font-size:15px;color:var(--y)}.brand span{font-size:13px;color:#aab3bb}
-.tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.tabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
 .tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 9px;border:0;background:none;color:#aab3bb;font-size:13px;font-weight:700;cursor:pointer;border-bottom:3px solid transparent;-webkit-tap-highlight-color:transparent}
 .tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
 .tab[aria-selected=true]{color:var(--y);border-bottom-color:var(--y)}
@@ -70,6 +79,7 @@ mark{background:var(--y);color:var(--k);padding:0 1px}
 <button class="tab" data-c="biz" aria-selected="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>업종</button>
 <button class="tab" data-c="ten" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>입주사</button>
 <button class="tab" data-c="doc" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg>문서</button>
+<button class="tab" data-c="books" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg>장부</button>
 <button class="tab" data-c="cal" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>일정</button>
 <button class="tab" data-c="fee" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>관리비</button>
 <button class="tab" data-c="hr" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 11h5M18.5 8.5v5"/></svg>인건비</button>
@@ -497,6 +507,113 @@ details{margin-top:20px;border-top:1px solid var(--line);padding-top:10px}summar
 <p class="muted">계산식: 미납액 × 연체요율 × 연체일수 ÷ 365 (원 미만 버림). 연체일수는 납기일 다음 날부터 계산 기준일까지입니다. 법무부 집합건물 표준관리규약 별표 11은 1년까지 연 12%, 1년 넘는 기간 연 15%를 일할 계산하도록 정하고 있습니다(예: 30만원 160일 연체 시 15,780원). 실제 요율은 센트럴타워 관리규약을 따르세요. 관리비 프로그램이 계산한 연체료와 다르면 규약 요율부터 맞춰 보세요.</p>
 </div>
 </section>
+<!-- 지출결의서 -->
+<section class="view" id="v-exp">
+<div class="hd"><div class="w"><h1>지출결의서</h1><p>결의서를 써서 인쇄하고, 대장에 쌓아 둡니다. 금액은 한글로도 적어 줍니다.</p></div></div>
+<div class="w pane"><div class="two">
+<div>
+<div class="fg">
+<div><label class="l" for="ex_no">결의 번호</label><input class="f" id="ex_no" placeholder="자동"></div>
+<div><label class="l" for="ex_d">결의일</label><input class="f" id="ex_d" type="date"></div>
+<div class="full"><label class="l" for="ex_acc">계정과목</label><select class="f" id="ex_acc"></select></div>
+<div class="full"><label class="l" for="ex_sum">적요 (무엇을, 왜)</label><input class="f" id="ex_sum" placeholder="예: 지하주차장 배수펌프 교체 (2대)"></div>
+<div><label class="l" for="ex_v">거래처</label><input class="f" id="ex_v"></div>
+<div><label class="l" for="ex_bn">사업자등록번호</label><input class="f" id="ex_bn" inputmode="numeric" placeholder="000-00-00000"></div>
+<div><label class="l" for="ex_sup">공급가액</label><input class="f" id="ex_sup" inputmode="numeric" placeholder="0"></div>
+<div><label class="l" for="ex_vat">세액 (비우면 10% 자동, 면세는 0)</label><input class="f" id="ex_vat" inputmode="numeric" placeholder="자동"></div>
+<div class="full"><label class="l">증빙</label><div class="seg" id="ex_ev"><button data-k="세금계산서" aria-pressed="true">세금계산서</button><button data-k="계산서" aria-pressed="false">계산서</button><button data-k="카드전표" aria-pressed="false">카드전표</button><button data-k="현금영수증" aria-pressed="false">현금영수증</button><button data-k="영수증" aria-pressed="false">영수증</button><button data-k="급여대장" aria-pressed="false">급여대장</button></div></div>
+<div class="full"><label class="l">지급 방법</label><div class="seg" id="ex_pay"><button data-k="계좌이체" aria-pressed="true">계좌이체</button><button data-k="자동이체" aria-pressed="false">자동이체</button><button data-k="법인카드" aria-pressed="false">법인카드</button><button data-k="소액현금" aria-pressed="false">소액현금</button></div></div>
+<div><label class="l" for="ex_pd">지급(예정)일</label><input class="f" id="ex_pd" type="date"></div>
+<div><label class="l" for="ex_bank">입금 계좌 (거래처)</label><input class="f" id="ex_bank" placeholder="은행 계좌번호 예금주"></div>
+<div class="full"><label class="l" for="ex_sign">결재란 (쉼표로 구분)</label><input class="f" id="ex_sign"></div>
+</div>
+<div id="ex_alert"></div>
+</div>
+<div>
+<label class="l">미리보기</label>
+<div class="box" id="ex_box"></div>
+<div class="acts"><button class="btn p" id="ex_save">대장에 저장</button><button class="btn" id="ex_print">인쇄</button><button class="btn" id="ex_copy">문구 복사</button><button class="btn" id="ex_new">새로 쓰기</button></div>
+<label class="l" style="margin-top:22px">지출결의 대장 <span class="muted" id="ex_cnt"></span></label>
+<div style="overflow-x:auto"><table class="mt" id="ex_t"><thead><tr><th>번호</th><th>결의일</th><th>계정</th><th>적요</th><th>합계</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="acts"><button class="btn" id="ex_csv">대장 엑셀(CSV) 복사</button></div>
+<p class="muted" id="ex_note"></p>
+</div>
+</div></div>
+</section>
+
+<!-- 통장 대사 -->
+<section class="view" id="v-rec">
+<div class="hd"><div class="w"><h1>통장 잔액 맞추기</h1><p>장부 잔액과 통장 잔액이 다를 때 차이 나는 건을 넣어 0원이 되는지 확인합니다.</p></div></div>
+<div class="w pane"><div class="two">
+<div>
+<div class="fg">
+<div><label class="l" for="rc_acc">계좌</label><input class="f" id="rc_acc" placeholder="예: 관리비 수납 통장"></div>
+<div><label class="l" for="rc_d">기준일</label><input class="f" id="rc_d" type="date"></div>
+<div><label class="l" for="rc_book">장부 잔액</label><input class="f" id="rc_book" inputmode="numeric" placeholder="0"></div>
+<div><label class="l" for="rc_bank">통장 잔액 (잔액증명서)</label><input class="f" id="rc_bank" inputmode="numeric" placeholder="0"></div>
+</div>
+<label class="l" style="margin-top:14px">차이 나는 건</label>
+<div style="overflow-x:auto"><table class="mt" id="rc_t"><thead><tr><th>구분</th><th>내용</th><th>금액</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="acts"><button class="btn" id="rc_add">+ 건 추가</button><button class="btn" id="rc_reset">비우기</button></div>
+</div>
+<div>
+<label class="l">잔액 조정표</label>
+<div class="box" id="rc_box"></div>
+<div id="rc_alert"></div>
+<div class="acts"><button class="btn p" id="rc_copy">조정표 복사</button></div>
+<p class="muted">흔한 원인: 통장에만 찍힌 이자·수수료·자동이체(장부에 아직 안 넣음), 장부에만 있는 입금(가상계좌 정산 전)이나 출금(이체 예약, 미인출 수표). 결산서에는 기준일 잔액증명서를 붙입니다.</p>
+</div>
+</div></div>
+</section>
+
+<!-- 소액현금 -->
+<section class="view" id="v-cash">
+<div class="hd"><div class="w"><h1>소액현금 출납부</h1><p>전도금으로 쓴 돈을 적고, 남은 현금과 보충할 금액을 계산합니다.</p></div></div>
+<div class="w pane">
+<div class="fg" style="max-width:640px">
+<div><label class="l" for="ca_m">월</label><input class="f" id="ca_m" type="month"></div>
+<div><label class="l" for="ca_lim">전도금 (월초 시재)</label><input class="f" id="ca_lim" inputmode="numeric" placeholder="0"></div>
+<div><label class="l" for="ca_real">실제 세어 본 현금</label><input class="f" id="ca_real" inputmode="numeric" placeholder="세어 보고 입력"></div>
+</div>
+<div style="overflow-x:auto;margin-top:12px"><table class="mt" id="ca_t"><thead><tr><th>날짜</th><th>적요</th><th>계정</th><th>받은 돈</th><th>쓴 돈</th><th>잔액</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="acts"><button class="btn" id="ca_add">+ 한 줄 추가</button><button class="btn p" id="ca_copy">출납부 복사</button><button class="btn" id="ca_csv">엑셀(CSV) 복사</button><button class="btn" id="ca_reset">다음 달로 비우기</button></div>
+<div class="box" id="ca_box" style="max-width:640px"></div>
+<div id="ca_alert" style="max-width:640px"></div>
+</div>
+</section>
+
+<!-- 예산 집행 -->
+<section class="view" id="v-bud">
+<div class="hd"><div class="w"><h1>예산 집행 현황</h1><p>항목별 연 예산과 누계 집행액으로 집행률과 초과 위험을 봅니다.</p></div></div>
+<div class="w pane">
+<div class="fg" style="max-width:640px">
+<div><label class="l" for="bu_y">회계연도</label><input class="f" id="bu_y" inputmode="numeric" placeholder="2027"></div>
+<div><label class="l" for="bu_m">몇 월까지 집행분</label><input class="f" id="bu_m" inputmode="numeric" placeholder="예: 6"></div>
+</div>
+<div style="overflow-x:auto;margin-top:12px"><table class="mt" id="bu_t"><thead><tr><th>항목</th><th>연 예산</th><th>누계 집행</th><th>집행률</th><th>남은 예산</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="acts"><button class="btn" id="bu_add">+ 항목 추가</button><button class="btn" id="bu_fill">관리비 항목 채우기</button><button class="btn p" id="bu_copy">보고 문구 복사</button></div>
+<div class="box" id="bu_box" style="max-width:640px"></div>
+<div id="bu_alert" style="max-width:640px"></div>
+<p class="muted" id="bu_note"></p>
+</div>
+</section>
+
+<!-- 원천세 집계 -->
+<section class="view" id="v-wht">
+<div class="hd"><div class="w"><h1>원천세 집계</h1><p>이번 달 지급한 소득을 넣으면 홈택스 원천징수이행상황신고서 코드별 합계를 만들어 줍니다.</p></div></div>
+<div class="w pane">
+<div class="fg" style="max-width:640px">
+<div><label class="l" for="wh_m">지급 월</label><input class="f" id="wh_m" type="month"></div>
+</div>
+<div style="overflow-x:auto;margin-top:12px"><table class="mt" id="wh_t"><thead><tr><th>구분</th><th>이름</th><th>지급액</th><th>일수·소득세</th><th>소득세</th><th>지방세</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="acts"><button class="btn" id="wh_add">+ 사람 추가</button><button class="btn p" id="wh_copy">신고용 합계 복사</button><button class="btn" id="wh_reset">비우기</button></div>
+<div style="overflow-x:auto;max-width:640px"><table class="mt" id="wh_sum" style="margin-top:12px"><thead><tr><th>코드</th><th>소득</th><th>인원</th><th>총지급액</th><th>소득세</th></tr></thead><tbody></tbody></table></div>
+<div class="box" id="wh_box" style="max-width:640px"></div>
+<p class="muted">계산 기준: 일용근로는 하루 일당에서 15만원을 빼고 6%를 곱한 뒤 55%를 공제합니다(소득세법 제47조·제59조·제129조). 사업소득은 지급액의 3%, 기타소득은 60% 필요경비 뒤 20%(건당 기타소득금액 5만원 이하 비과세)입니다. 한 사람에게 한 번에 떼는 소득세가 1,000원 미만이면 떼지 않습니다(소액부징수, 이자소득 제외). 지방소득세는 소득세의 10%이며 위택스로 따로 냅니다. 정규 직원 근로소득세는 간이세액표 금액(경리 프로그램 급여대장)을 그대로 넣으세요. 강연료·자문료 같은 인적용역 기타소득은 A42가 아니라 A59에 적고, 간이지급명세서를 매월 냅니다.</p>
+</div>
+</section>
+
+<div id="printbox"></div>
 <!-- 사진 읽기 -->
 <style>
 .ph-drop{display:block;border:2px dashed var(--k);padding:18px;text-align:center;background:var(--card);cursor:pointer}
@@ -641,7 +758,7 @@ function copy(t,m){const done=()=>say(m||'복사했습니다');if(legacyCopy(t))
 function segSet(el,btn){el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn))}
 
 /* 탭 전환 */
-const CAT={biz:[['search','업종 검색'],['consult','입주 상담']],ten:[['tenants','입주사 명부']],doc:[['notice','공지문'],['dun','미납 독촉'],['moveout','퇴거 정산']],cal:[['tax','세무 일정'],['checks','점검·계약']],fee:[['fee','예상 관리비'],['late','연체료']],hr:[['pay','급여·4대보험'],['sev','퇴직금'],['mfee','위원 수당 세금']],photo:[['photo','사진으로 만들기']]};
+const CAT={biz:[['search','업종 검색'],['consult','입주 상담']],ten:[['tenants','입주사 명부']],doc:[['notice','공지문'],['dun','미납 독촉'],['moveout','퇴거 정산']],cal:[['tax','세무 일정'],['checks','점검·계약']],fee:[['fee','예상 관리비'],['late','연체료']],hr:[['pay','급여·4대보험'],['sev','퇴직금'],['mfee','위원 수당 세금']],books:[['exp','지출결의서'],['rec','통장 대사'],['cash','소액현금'],['bud','예산 집행'],['wht','원천세 집계']],photo:[['photo','사진으로 만들기']]};
 const V2C={};for(const c in CAT)CAT[c].forEach(([v])=>V2C[v]=c);
 const lastSub=ld('kic-sub',{});
 function show(v){
@@ -1126,6 +1243,195 @@ ltDraw();
 
 
 }
+const BOOKCFG={"key": "kic", "org": "평택지제 센트럴타워 관리사무소", "sign": "담당,관리소장,관리인", "accounts": ["# 관리비", "인건비", "제사무비", "제세공과금", "피복비·교육훈련비", "청소비", "경비비", "소독비", "승강기유지비", "수선유지비", "위탁관리수수료", "관리용품 구입비", "# 사용료 등", "공용 전기료", "공용 수도료", "건물 보험료", "관리위원회 운영비", "관리단집회 경비", "# 그 밖", "수선적립금 사용", "관리비예치금 반환", "그 밖의 지출"], "cashMax": 100000, "budItems": ["인건비", "제사무비", "청소비", "경비비", "소독비", "승강기유지비", "수선유지비", "위탁관리수수료", "건물 보험료", "관리위원회 운영비"], "expNote": "결재 단계와 기준 금액은 건물 관리규약을 따르세요. 전유부분 50개 이상 집합건물의 관리인은 회계장부를 작성하고 5년간 보관해야 합니다(집합건물법 제26조의2). 소액현금 경고 기준 10만원은 도구 기본값입니다.", "budNote": "예산 편성과 변경 절차는 관리규약(관리단집회·관리위원회 결의)을 따릅니다.", "budOver": "초과 집행 전에 관리규약에 정한 절차로 예산 변경 승인을 받으세요."};
+/* 장부: 지출결의서 · 통장 대사 · 소액현금 · 예산 집행 · 원천세 */
+{
+const C=BOOKCFG,K=s=>C.key+'-bk-'+s;
+const pd=s=>{if(!s)return null;const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const ym=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+const t0=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const addMon=(s,n)=>{const [y,m]=s.split('-').map(Number);return ym(new Date(y,m-1+n,1))};
+const kym=s=>{const [y,m]=s.split('-').map(Number);return `${y}년 ${m}월`};
+const num=s=>parseFloat(String(s??'').replace(/[^0-9.\-]/g,''))||0;
+const fl=n=>Math.floor(n+1e-6);
+const row=(a,b,cls)=>`<div${cls?` class="${cls}"`:''}><span>${a}</span><span>${b}</span></div>`;
+const boxText=id=>[...$(id).children].map(d=>[...d.children].map(x=>x.textContent).join(': ')).join('\n');
+const segVal=id=>{const b=document.querySelector('#'+id+' button[aria-pressed=true]');return b?b.dataset.k:''};
+const segSet=(id,v)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===v));
+const segOn=(id,fn)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;segSet(id,b.dataset.k);fn()});
+const HOL=new Set(['2027-01-01','2027-02-06','2027-02-07','2027-02-08','2027-02-09','2027-03-01','2027-05-01','2027-05-03','2027-05-05','2027-05-13','2027-06-06','2027-07-17','2027-07-19','2027-08-15','2027-08-16','2027-09-14','2027-09-15','2027-09-16','2027-10-03','2027-10-04','2027-10-09','2027-10-11','2027-12-25','2027-12-27','2026-12-25']);
+const biz=s=>{let d=pd(s);while(d.getDay()===0||d.getDay()===6||HOL.has(ymd(d)))d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);return ymd(d)};
+const mEnd=m=>{const [y,mm]=m.split('-').map(Number);return ymd(new Date(y,mm,0))};
+const cm=n=>Math.round(n).toLocaleString('ko-KR');
+const delBtn='<button class="btn" data-del style="min-height:36px;padding:0 10px">×</button>';
+const csvCell=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+const csv=rows=>rows.map(r=>r.map(csvCell).join(',')).join('\n');
+
+/* 금액 한글 */
+function hangul(n){
+  n=Math.floor(Math.abs(n));if(!n)return '영';
+  const D='영일이삼사오육칠팔구',U=['','십','백','천'],G=['','만','억','조'];let out='',g=0;
+  while(n>0){const part=n%10000;n=Math.floor(n/10000);
+    if(part){let s='',p=part;for(let i=0;i<4;i++){const d=p%10;p=Math.floor(p/10);if(d)s=D[d]+U[i]+s}out=s+G[g]+out}g++}
+  return out;
+}
+/* 사업자번호 검증 */
+function bizOk(v){const b=String(v).replace(/\D/g,'');if(b.length!==10)return false;const w=[1,3,7,1,3,7,1,3,5];let s=0;for(let i=0;i<9;i++)s+=+b[i]*w[i];s+=Math.floor(+b[8]*5/10);return (10-s%10)%10===+b[9]}
+const bizFmt=v=>{const b=String(v).replace(/\D/g,'');return b.length===10?`${b.slice(0,3)}-${b.slice(3,5)}-${b.slice(5)}`:v};
+
+/* ===== 지출결의서 ===== */
+$('ex_acc').innerHTML=C.accounts.map(a=>a.startsWith('# ')?`<optgroup label="${esc(a.slice(2))}">`:`<option>${esc(a)}</option>`).join('');
+$('ex_note').textContent=C.expNote;
+let EX=ld(K('exlog'),[]),ED=ld(K('exdraft'),{});
+const EXF=['no','d','acc','sum','v','bn','sup','vat','pd','bank','sign'];
+const exNext=()=>{const y=(($('ex_d').value||ymd(t0())).slice(0,4));const n=EX.filter(e=>(e.no||'').startsWith(y+'-')).map(e=>+e.no.split('-')[1]||0);return y+'-'+String((n.length?Math.max(...n):0)+1).padStart(3,'0')};
+function exGet(){const o={};EXF.forEach(k=>o[k]=$('ex_'+k).value);o.ev=segVal('ex_ev');o.pay=segVal('ex_pay');return o}
+function exPut(o){EXF.forEach(k=>$('ex_'+k).value=o[k]??'');segSet('ex_ev',o.ev||'세금계산서');segSet('ex_pay',o.pay||'계좌이체');if(!$('ex_sign').value)$('ex_sign').value=C.sign;if(!$('ex_d').value)$('ex_d').value=ymd(t0());if(!$('ex_acc').value)$('ex_acc').selectedIndex=0}
+function exAmt(o){const sup=num(o.sup),vt=o.vat===''?(['계산서','급여대장'].includes(o.ev)?0:fl(sup*0.1)):num(o.vat);return {sup,vat:vt,tot:sup+vt}}
+function exDraw(){
+  const o=exGet();sv(K('exdraft'),o);const a=exAmt(o),al=[];
+  if(o.bn&&!bizOk(o.bn))al.push('<div class="alert">사업자등록번호 검증 숫자가 맞지 않습니다. 세금계산서와 다시 대조하세요.</div>');
+  if(o.ev==='세금계산서'&&o.vat===''&&a.sup)al.push(`<div class="okm">세액을 공급가액의 10%(${cm(a.vat)}원)로 넣었습니다. 세금계산서의 세액과 다르면 직접 고치세요.</div>`);
+  if(o.ev==='계산서'&&num(o.vat))al.push('<div class="alert">계산서(면세)에는 세액이 없습니다.</div>');
+  if(o.ev==='영수증'&&a.tot>30000)al.push('<div class="alert">3만원 넘는 지출을 간이영수증으로 처리하면 감사 지적 대상이 됩니다. 세금계산서·카드전표·현금영수증을 받으세요.</div>');
+  if(o.pay==='소액현금'&&a.tot>C.cashMax)al.push(`<div class="alert">소액현금 한도(${cm(C.cashMax)}원 기준)를 넘는 금액입니다. 계좌이체로 지급하세요.</div>`);
+  if(EX.some(e=>e.no!==o.no&&e.v&&e.v===o.v&&exAmt(e).tot===a.tot&&a.tot))al.push('<div class="alert">같은 거래처·같은 금액의 결의서가 대장에 이미 있습니다. 중복 지급인지 확인하세요.</div>');
+  if(!o.sum)al.push('<div class="okm">적요를 쓰면 감사 때 설명이 쉬워집니다.</div>');
+  $('ex_alert').innerHTML=al.join('');
+  $('ex_box').innerHTML=row('결의 번호',esc(o.no||exNext()))+row('결의일',o.d?kd(o.d):'-')+row('계정과목',esc(o.acc))+row('적요',esc(o.sum||'-'))+row('거래처',esc(o.v||'-')+(o.bn?' ('+esc(bizFmt(o.bn))+')':''))
+    +row('공급가액',cm(a.sup)+'원')+row('세액',cm(a.vat)+'원')+row('합계',cm(a.tot)+'원','tot')+row('한글 금액','금 '+hangul(a.tot)+'원정')+row('증빙 / 지급',esc(o.ev)+' / '+esc(o.pay)+(o.pd?' ('+kd(o.pd)+')':''));
+}
+function exDrawLog(){
+  $('ex_cnt').textContent=EX.length?`(${EX.length}건, 합계 ${cm(EX.reduce((s,e)=>s+exAmt(e).tot,0))}원)`:'';
+  $('ex_t').tBodies[0].innerHTML=EX.slice().reverse().map(e=>`<tr data-no="${esc(e.no)}"><td><a href="#" data-open>${esc(e.no)}</a></td><td>${esc(e.d)}</td><td>${esc(e.acc)}</td><td>${esc(e.sum)}</td><td class="use">${cm(exAmt(e).tot)}</td><td>${delBtn}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">아직 없습니다.</td></tr>';
+}
+EXF.forEach(k=>$('ex_'+k).addEventListener('input',exDraw));$('ex_acc').addEventListener('change',exDraw);
+segOn('ex_ev',exDraw);segOn('ex_pay',exDraw);
+$('ex_save').onclick=()=>{const o=exGet();if(!num(o.sup)){say('공급가액을 넣으세요');return}if(!o.no)o.no=exNext();const i=EX.findIndex(e=>e.no===o.no);if(i>=0)EX[i]=o;else EX.push(o);sv(K('exlog'),EX);$('ex_no').value=o.no;exDraw();exDrawLog();say(i>=0?'대장의 같은 번호를 고쳤습니다':'대장에 저장했습니다')};
+$('ex_new').onclick=()=>{exPut({sign:$('ex_sign').value});$('ex_no').value='';exDraw();say('새 결의서를 씁니다')};
+$('ex_t').addEventListener('click',e=>{const tr=e.target.closest('tr[data-no]');if(!tr)return;const no=tr.dataset.no;
+  if(e.target.closest('[data-open]')){e.preventDefault();exPut(EX.find(x=>x.no===no));exDraw();window.scrollTo({top:0,behavior:'smooth'});return}
+  if(e.target.closest('[data-del]')){const i=EX.findIndex(x=>x.no===no),old=EX.splice(i,1)[0];sv(K('exlog'),EX);exDrawLog();say('지웠습니다',()=>{EX.splice(i,0,old);sv(K('exlog'),EX);exDrawLog()})}});
+const exText=o=>{const a=exAmt(o);return `[지출결의서] ${o.no||exNext()}\n결의일: ${o.d}\n계정과목: ${o.acc}\n적요: ${o.sum}\n거래처: ${o.v}${o.bn?' ('+bizFmt(o.bn)+')':''}\n공급가액 ${cm(a.sup)}원 / 세액 ${cm(a.vat)}원 / 합계 ${cm(a.tot)}원\n금 ${hangul(a.tot)}원정\n증빙: ${o.ev} / 지급: ${o.pay}${o.pd?' '+o.pd:''}${o.bank?'\n입금 계좌: '+o.bank:''}`};
+$('ex_copy').onclick=()=>copy(exText(exGet()),'복사했습니다');
+$('ex_csv').onclick=()=>copy(csv([['번호','결의일','계정과목','적요','거래처','사업자번호','공급가액','세액','합계','증빙','지급방법','지급일'],...EX.map(e=>{const a=exAmt(e);return [e.no,e.d,e.acc,e.sum,e.v,bizFmt(e.bn||''),a.sup,a.vat,a.tot,e.ev,e.pay,e.pd]})]),'대장을 복사했습니다. 엑셀에 붙여넣으세요');
+$('ex_print').onclick=()=>{const o=exGet(),a=exAmt(o),sg=o.sign.split(',').map(s=>s.trim()).filter(Boolean);
+  $('printbox').innerHTML=`<div class="pv"><h2>지 출 결 의 서</h2><div class="pvtop"><div>${esc(C.org)}<br>결의 번호: ${esc(o.no||exNext())}<br>결의일: ${esc(o.d?kd(o.d):'')}</div><table class="pvs"><tr>${sg.map(s=>`<th>${esc(s)}</th>`).join('')}</tr><tr>${sg.map(()=>'<td></td>').join('')}</tr></table></div>
+  <table class="pvt"><tr><th>금액</th><td colspan="3"><b>금 ${hangul(a.tot)}원정</b> (₩${cm(a.tot)})</td></tr><tr><th>계정과목</th><td colspan="3">${esc(o.acc)}</td></tr><tr><th>적요</th><td colspan="3">${esc(o.sum)}</td></tr>
+  <tr><th>거래처</th><td>${esc(o.v)}</td><th>사업자번호</th><td>${esc(bizFmt(o.bn||''))}</td></tr><tr><th>공급가액</th><td>${cm(a.sup)}원</td><th>세액</th><td>${cm(a.vat)}원</td></tr>
+  <tr><th>증빙</th><td>${esc(o.ev)}</td><th>지급 방법</th><td>${esc(o.pay)}${o.pd?' / '+esc(kd(o.pd)):''}</td></tr><tr><th>입금 계좌</th><td colspan="3">${esc(o.bank)}</td></tr></table><p class="pvf">위 금액을 지출하고자 하오니 결재하여 주시기 바랍니다.</p></div>`;
+  document.body.classList.add('printing');setTimeout(()=>{try{window.print()}catch(_){}setTimeout(()=>document.body.classList.remove('printing'),500)},50)};
+exPut(ED);exDraw();exDrawLog();
+
+/* ===== 통장 대사 ===== */
+const RT=[['bi','통장에만 있는 입금 (이자 등)','장부 +'],['bo','통장에만 있는 출금 (수수료·자동이체)','장부 −'],['li','장부에만 있는 입금 (은행 미반영)','통장 +'],['lo','장부에만 있는 출금 (미인출·이체 예약)','통장 −']];
+let RC=ld(K('rec'),{acc:'',d:'',book:'',bank:'',rows:[]});
+function rcDraw(full){
+  if(full){['acc','d','book','bank'].forEach(k=>$('rc_'+k).value=RC[k]||'');
+    $('rc_t').tBodies[0].innerHTML=RC.rows.map((r,i)=>`<tr data-i="${i}"><td><select data-f="t" style="height:40px;border:1.5px solid var(--k);font-size:14px;background:#fff;color:#101418;border-radius:0;max-width:190px">${RT.map(t=>`<option value="${t[0]}"${r.t===t[0]?' selected':''}>${t[1]}</option>`).join('')}</select></td><td><input data-f="n" value="${esc(r.n)}"></td><td><input data-f="a" inputmode="numeric" value="${esc(r.a)}"></td><td>${delBtn}</td></tr>`).join('')}
+  const s=t=>RC.rows.filter(r=>r.t===t).reduce((x,r)=>x+num(r.a),0);
+  const book=num(RC.book),bank=num(RC.bank),ab=book+s('bi')-s('bo'),abk=bank+s('li')-s('lo'),diff=ab-abk;
+  $('rc_box').innerHTML=row('장부 잔액',cm(book)+'원')+row('+ 통장에만 있는 입금',cm(s('bi'))+'원')+row('− 통장에만 있는 출금',cm(s('bo'))+'원')+row('조정 후 장부 잔액',cm(ab)+'원','tot')
+    +row('통장 잔액',cm(bank)+'원')+row('+ 장부에만 있는 입금',cm(s('li'))+'원')+row('− 장부에만 있는 출금',cm(s('lo'))+'원')+row('조정 후 통장 잔액',cm(abk)+'원','tot');
+  $('rc_alert').innerHTML=!book&&!bank?'':diff===0?'<div class="okm"><b>일치합니다.</b> 조정 후 장부와 통장 잔액이 같습니다. 장부에만 넣으면 되는 건(이자·수수료)은 전표로 반영하세요.</div>':`<div class="alert"><b>아직 ${cm(Math.abs(diff))}원 차이</b>가 남았습니다 (${diff>0?'장부가 많음':'통장이 많음'}). ${Math.abs(diff)%9===0&&Math.abs(diff)>=9?'차이가 9로 나누어떨어지면 숫자 자리를 바꿔 적은 경우가 많습니다. ':''}${RC.rows.some(r=>num(r.a)*2===Math.abs(diff))?'차이가 한 건 금액의 두 배면 입금·출금을 반대로 넣은 경우입니다. ':''}</div>`;
+}
+const rcSave=()=>sv(K('rec'),RC);
+['acc','d','book','bank'].forEach(k=>$('rc_'+k).addEventListener('input',()=>{RC[k]=$('rc_'+k).value;rcSave();rcDraw()}));
+$('rc_t').addEventListener('input',e=>{const tr=e.target.closest('tr');const f=e.target.dataset.f;if(tr&&f){RC.rows[+tr.dataset.i][f]=e.target.value;rcSave();rcDraw()}});
+$('rc_t').addEventListener('change',e=>{const tr=e.target.closest('tr');if(tr&&e.target.dataset.f==='t'){RC.rows[+tr.dataset.i].t=e.target.value;rcSave();rcDraw()}});
+$('rc_t').addEventListener('click',e=>{if(!e.target.closest('[data-del]'))return;const i=+e.target.closest('tr').dataset.i,old=RC.rows.splice(i,1)[0];rcSave();rcDraw(1);say('지웠습니다',()=>{RC.rows.splice(i,0,old);rcSave();rcDraw(1)})});
+$('rc_add').onclick=()=>{RC.rows.push({t:'bo',n:'',a:''});rcSave();rcDraw(1)};
+$('rc_reset').onclick=()=>{const old=RC;RC={acc:RC.acc,d:'',book:'',bank:'',rows:[]};rcSave();rcDraw(1);say('비웠습니다',()=>{RC=old;rcSave();rcDraw(1)})};
+$('rc_copy').onclick=()=>copy(`[은행 잔액 조정표] ${RC.acc||''} ${RC.d?kd(RC.d)+' 기준':''}\n`+boxText('rc_box')+'\n'+RC.rows.map(r=>`- ${RT.find(t=>t[0]===r.t)[1]}: ${r.n} ${cm(num(r.a))}원`).join('\n')+'\n'+$('rc_alert').innerText,'복사했습니다');
+rcDraw(1);
+
+/* ===== 소액현금 ===== */
+let CA=ld(K('cash'),{m:'',lim:'',real:'',rows:[]});
+function caDraw(full){
+  if(full){['m','lim','real'].forEach(k=>$('ca_'+k).value=CA[k]||'');
+    $('ca_t').tBodies[0].innerHTML=CA.rows.map((r,i)=>`<tr data-i="${i}"><td><input data-f="d" type="date" value="${esc(r.d)}"></td><td><input data-f="n" value="${esc(r.n)}"></td><td><input data-f="c" value="${esc(r.c)}" list="ca_accs"></td><td><input data-f="i" inputmode="numeric" value="${esc(r.i)}"></td><td><input data-f="o" inputmode="numeric" value="${esc(r.o)}"></td><td class="use" data-bal></td><td>${delBtn}</td></tr>`).join('')}
+  let bal=num(CA.lim),inn=0,out=0;
+  [...$('ca_t').tBodies[0].rows].forEach((tr,i)=>{const r=CA.rows[i];if(!r)return;inn+=num(r.i);out+=num(r.o);bal+=num(r.i)-num(r.o);tr.querySelector('[data-bal]').textContent=cm(bal);tr.querySelector('[data-bal]').style.color=bal<0?'var(--ng)':''});
+  const real=CA.real===''?null:num(CA.real),al=[];
+  $('ca_box').innerHTML=row('전도금',cm(num(CA.lim))+'원')+row('받은 돈 합계',cm(inn)+'원')+row('쓴 돈 합계',cm(out)+'원')+row('장부상 남은 현금',cm(bal)+'원','tot')+row('보충 청구할 금액',cm(Math.max(0,num(CA.lim)-bal))+'원');
+  if(bal<0)al.push('<div class="alert">잔액이 마이너스입니다. 전도금보다 많이 썼거나 받은 돈이 빠졌습니다.</div>');
+  if(real!==null){const d=real-bal;al.push(d===0?'<div class="okm">세어 본 현금과 장부가 맞습니다.</div>':`<div class="alert">세어 본 현금이 장부보다 ${cm(Math.abs(d))}원 ${d>0?'많습니다':'적습니다'}. 빠진 영수증이 있는지 확인하세요.</div>`)}
+  CA.rows.forEach(r=>{if(num(r.o)>C.cashMax)al.push(`<div class="alert">${esc(r.n||'한 건')} ${cm(num(r.o))}원은 소액현금으로 쓰기에 큰 금액입니다. 계좌이체로 처리하세요.</div>`)});
+  $('ca_alert').innerHTML=al.join('');
+}
+const caSave=()=>sv(K('cash'),CA);
+['m','lim','real'].forEach(k=>$('ca_'+k).addEventListener('input',()=>{CA[k]=$('ca_'+k).value;caSave();caDraw()}));
+$('ca_t').addEventListener('input',e=>{const tr=e.target.closest('tr');const f=e.target.dataset.f;if(tr&&f){CA.rows[+tr.dataset.i][f]=e.target.value;caSave();caDraw()}});
+$('ca_t').addEventListener('click',e=>{if(!e.target.closest('[data-del]'))return;const i=+e.target.closest('tr').dataset.i,old=CA.rows.splice(i,1)[0];caSave();caDraw(1);say('지웠습니다',()=>{CA.rows.splice(i,0,old);caSave();caDraw(1)})});
+$('ca_add').onclick=()=>{CA.rows.push({d:ymd(t0()),n:'',c:'',i:'',o:''});caSave();caDraw(1)};
+const caRows=()=>{let b=num(CA.lim);return CA.rows.map(r=>{b+=num(r.i)-num(r.o);return [r.d,r.n,r.c,num(r.i)||'',num(r.o)||'',b]})};
+$('ca_copy').onclick=()=>copy(`[소액현금 출납부] ${CA.m?kym(CA.m):''}\n`+caRows().map(r=>`${r[0]} ${r[1]} (${r[2]||'-'}) ${r[3]?'입 '+cm(r[3]):''}${r[4]?'출 '+cm(r[4]):''} → 잔액 ${cm(r[5])}`).join('\n')+'\n'+boxText('ca_box'),'복사했습니다');
+$('ca_csv').onclick=()=>copy(csv([['날짜','적요','계정','받은 돈','쓴 돈','잔액'],...caRows()]),'복사했습니다. 엑셀에 붙여넣으세요');
+$('ca_reset').onclick=()=>{const old=JSON.parse(JSON.stringify(CA));CA={m:CA.m?addMon(CA.m,1):'',lim:CA.lim,real:'',rows:[]};caSave();caDraw(1);say('다음 달 출납부를 시작합니다',()=>{CA=old;caSave();caDraw(1)})};
+{const dl=document.createElement('datalist');dl.id='ca_accs';dl.innerHTML=C.accounts.filter(a=>!a.startsWith('# ')).map(a=>`<option value="${esc(a)}">`).join('');document.body.appendChild(dl)}
+caDraw(1);
+
+/* ===== 예산 집행 ===== */
+let BU=ld(K('bud'),{y:'',m:'',rows:[]});
+$('bu_note').textContent=C.budNote;
+function buDraw(full){
+  if(full){$('bu_y').value=BU.y||'';$('bu_m').value=BU.m||'';
+    $('bu_t').tBodies[0].innerHTML=BU.rows.map((r,i)=>`<tr data-i="${i}"><td><input data-f="n" value="${esc(r.n)}"></td><td><input data-f="b" inputmode="numeric" value="${esc(r.b)}"></td><td><input data-f="u" inputmode="numeric" value="${esc(r.u)}"></td><td data-p></td><td data-r></td><td>${delBtn}</td></tr>`).join('')}
+  const m=Math.min(12,Math.max(0,num(BU.m))),pace=m/12;let B=0,U=0;const over=[],fast=[];
+  [...$('bu_t').tBodies[0].rows].forEach((tr,i)=>{const r=BU.rows[i];if(!r)return;const b=num(r.b),u=num(r.u);B+=b;U+=u;const p=b?u/b:0;
+    tr.querySelector('[data-p]').textContent=b?(p*100).toFixed(1)+'%':'-';tr.querySelector('[data-r]').textContent=cm(b-u);
+    tr.querySelector('[data-p]').style.color=b&&u>b?'var(--ng)':'';
+    if(b&&u>b)over.push(`${r.n||'항목'} (${cm(u-b)}원 초과)`);else if(b&&m&&p>pace*1.1&&u>0)fast.push(`${r.n||'항목'} ${(p*100).toFixed(0)}%`)});
+  $('bu_box').innerHTML=row('연 예산 합계',cm(B)+'원')+row('누계 집행',cm(U)+'원')+row('전체 집행률',B?(U/B*100).toFixed(1)+'%':'-','tot')+row('남은 예산',cm(B-U)+'원')+(m?row(`${m}월까지 경과 비율`,(pace*100).toFixed(1)+'%'):'');
+  $('bu_alert').innerHTML=(over.length?`<div class="alert"><b>예산 초과:</b> ${esc(over.join(', '))}. ${esc(C.budOver)}</div>`:'')+(fast.length?`<div class="alert"><b>빠르게 쓰는 항목</b> (경과 비율 ${(pace*100).toFixed(0)}%보다 10% 넘게 앞섬): ${esc(fast.join(', '))}</div>`:'')+(!over.length&&!fast.length&&U?'<div class="okm">초과하거나 너무 빨리 쓰는 항목이 없습니다.</div>':'');
+}
+const buSave=()=>sv(K('bud'),BU);
+['y','m'].forEach(k=>$('bu_'+k).addEventListener('input',()=>{BU[k]=$('bu_'+k).value;buSave();buDraw()}));
+$('bu_t').addEventListener('input',e=>{const tr=e.target.closest('tr');const f=e.target.dataset.f;if(tr&&f){BU.rows[+tr.dataset.i][f]=e.target.value;buSave();buDraw()}});
+$('bu_t').addEventListener('click',e=>{if(!e.target.closest('[data-del]'))return;const i=+e.target.closest('tr').dataset.i,old=BU.rows.splice(i,1)[0];buSave();buDraw(1);say('지웠습니다',()=>{BU.rows.splice(i,0,old);buSave();buDraw(1)})});
+$('bu_add').onclick=()=>{BU.rows.push({n:'',b:'',u:''});buSave();buDraw(1)};
+$('bu_fill').onclick=()=>{const have=new Set(BU.rows.map(r=>r.n));let n=0;C.budItems.forEach(x=>{if(!have.has(x)){BU.rows.push({n:x,b:'',u:''});n++}});buSave();buDraw(1);say(n?`${n}개 항목을 넣었습니다`:'이미 다 있습니다')};
+$('bu_copy').onclick=()=>copy(`[${BU.y||''}년 예산 집행 현황] ${BU.m?BU.m+'월까지':''}\n`+BU.rows.filter(r=>r.n).map(r=>{const b=num(r.b),u=num(r.u);return `${r.n}: 예산 ${cm(b)}원 / 집행 ${cm(u)}원 (${b?(u/b*100).toFixed(1):'-'}%)`}).join('\n')+'\n'+boxText('bu_box')+'\n'+$('bu_alert').innerText,'복사했습니다');
+buDraw(1);
+
+/* ===== 원천세 집계 ===== */
+const WT={A01:'근로 (정규 직원)',A03:'일용근로',A25:'사업소득 3.3%',A42:'기타소득 (그 외)',A59:'기타소득 (인적용역)'};
+let WH=ld(K('wh'),{m:'',rows:[]});
+function whCalc(r){
+  const a=num(r.a);let it=0;
+  if(r.t==='A01')it=num(r.x);
+  else if(r.t==='A03'){const days=Math.max(1,num(r.x)||1),daily=a/days;it=fl(Math.max(0,daily-150000)*0.06*0.45)*days}
+  else if(r.t==='A25')it=fl(a*0.03);
+  else{it=a*0.4<=50000?0:fl(a*0.4*0.2)}
+  it=Math.floor(it/10)*10;
+  if(r.t!=='A01'&&it<1000)it=0;
+  return [it,Math.floor(it*0.1/10)*10];
+}
+function whDraw(full){
+  if(full){$('wh_m').value=WH.m||'';
+    $('wh_t').tBodies[0].innerHTML=WH.rows.map((r,i)=>`<tr data-i="${i}"><td><select data-f="t" style="height:40px;border:1.5px solid var(--k);font-size:14px;background:#fff;color:#101418;border-radius:0">${Object.entries(WT).map(([k,v])=>`<option value="${k}"${r.t===k?' selected':''}>${k} ${v.replace(/ \(.*\)/,'').replace('사업소득 3.3%','사업 3.3%').replace('기타소득','기타')}${k==='A59'?' 인적용역':''}</option>`).join('')}</select></td><td><input data-f="n" value="${esc(r.n)}"></td><td><input data-f="a" inputmode="numeric" value="${esc(r.a)}"></td><td><input data-f="x" inputmode="numeric" value="${esc(r.x)}" placeholder="${r.t==='A01'?'간이세액표 소득세':r.t==='A03'?'근무 일수':'-'}" ${['A01','A03'].includes(r.t)?'':'disabled'}></td><td data-it></td><td data-lt></td><td>${delBtn}</td></tr>`).join('')}
+  const G={};
+  [...$('wh_t').tBodies[0].rows].forEach((tr,i)=>{const r=WH.rows[i];if(!r)return;const [it,lt]=whCalc(r);tr.querySelector('[data-it]').textContent=cm(it);tr.querySelector('[data-lt]').textContent=cm(lt);
+    const g=G[r.t]||(G[r.t]={n:0,a:0,it:0,lt:0});g.n++;g.a+=num(r.a);g.it+=it;g.lt+=lt});
+  const codes=Object.keys(WT).filter(k=>G[k]);
+  if(G.A01||G.A03)codes.push('A10');
+  if(G.A01||G.A03)G.A10={n:(G.A01?.n||0)+(G.A03?.n||0),a:(G.A01?.a||0)+(G.A03?.a||0),it:(G.A01?.it||0)+(G.A03?.it||0)};
+  const order=['A01','A03','A10','A25','A42','A59'];
+  $('wh_sum').tBodies[0].innerHTML=order.filter(k=>codes.includes(k)).map(k=>`<tr${k==='A10'?' style="font-weight:700"':''}><td>${k}</td><td>${k==='A10'?'근로 가감계':WT[k]}</td><td>${G[k].n}</td><td>${cm(G[k].a)}</td><td class="use">${cm(G[k].it)}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">지급 내역을 넣으세요.</td></tr>';
+  const T=Object.keys(WT).reduce((s,k)=>s+(G[k]?.it||0),0),L=Object.keys(WT).reduce((s,k)=>s+(G[k]?.lt||0),0);
+  $('wh_box').innerHTML=row('소득세 합계 (홈택스, A99)',cm(T)+'원','tot')+row('지방소득세 합계 (위택스)',cm(L)+'원')+row('신고·납부 기한',WH.m?kd(biz(addMon(WH.m,1)+'-10')):'지급 월을 넣으세요')+(G.A59||G.A25?row('간이지급명세서 (사업·인적용역)',WH.m?kd(biz(mEnd(addMon(WH.m,1)))):'다음 달 말일'):'')+(G.A03?row('일용근로 지급명세서',WH.m?kd(biz(mEnd(addMon(WH.m,1)))):'다음 달 말일'):'');
+}
+const whSave=()=>sv(K('wh'),WH);
+$('wh_m').addEventListener('input',()=>{WH.m=$('wh_m').value;whSave();whDraw()});
+$('wh_t').addEventListener('input',e=>{const tr=e.target.closest('tr');const f=e.target.dataset.f;if(tr&&f&&f!=='t'){WH.rows[+tr.dataset.i][f]=e.target.value;whSave();whDraw()}});
+$('wh_t').addEventListener('change',e=>{const tr=e.target.closest('tr');if(tr&&e.target.dataset.f==='t'){WH.rows[+tr.dataset.i].t=e.target.value;WH.rows[+tr.dataset.i].x='';whSave();setTimeout(()=>whDraw(1))}});
+$('wh_t').addEventListener('click',e=>{if(!e.target.closest('[data-del]'))return;const i=+e.target.closest('tr').dataset.i,old=WH.rows.splice(i,1)[0];whSave();whDraw(1);say('지웠습니다',()=>{WH.rows.splice(i,0,old);whSave();whDraw(1)})});
+$('wh_add').onclick=()=>{WH.rows.push({t:'A03',n:'',a:'',x:''});whSave();whDraw(1)};
+$('wh_reset').onclick=()=>{const old=WH;WH={m:WH.m?addMon(WH.m,1):'',rows:[]};whSave();whDraw(1);say('비웠습니다',()=>{WH=old;whSave();whDraw(1)})};
+$('wh_copy').onclick=()=>copy(`[원천징수이행상황신고 ${WH.m?kym(WH.m)+' 지급분':''}]\n`+[...$('wh_sum').tBodies[0].rows].map(tr=>[...tr.cells].map(c=>c.textContent).join(' | ')).join('\n')+'\n'+boxText('wh_box')+'\n\n[명세]\n'+WH.rows.map(r=>{const [it,lt]=whCalc(r);return `${r.t} ${r.n} ${cm(num(r.a))}원 → 소득세 ${cm(it)} / 지방세 ${cm(lt)}`}).join('\n'),'복사했습니다');
+whDraw(1);
+}
+
 /* 사진으로 만들기 */
 let phOk=false,phDiff=new Set();
 function phCmp(a,b,p){
